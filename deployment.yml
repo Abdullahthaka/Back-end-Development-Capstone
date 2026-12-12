@@ -20,17 +20,17 @@ spec:
         run: djangoserver
     spec:
       containers:
-      - image: IMAGE_PLACEHOLDER
-        imagePullPolicy: Always
+      - image: djangoapp:1
+        imagePullPolicy: IfNotPresent
         name: djangoserver
         ports:
         - containerPort: 8000
           protocol: TCP
         env:
         - name: SONGS_URL
-          value: SONGS_URL_PLACEHOLDER
+          value: http://songs:5000
         - name: PICTURES_URL
-          value: PICTURES_URL_PLACEHOLDER
+          value: http://pictures:3000
         - name: ALLOWED_HOSTS
           value: "*"
       restartPolicy: Always

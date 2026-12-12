@@ -10,6 +10,7 @@ python-dotenv==0.20.0
 Flask-Talisman
 Flask-CORS
 Django 
+requests
 
 # Runtime dependencies
 gunicorn==20.1.0

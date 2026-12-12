@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: # {insert kind here}
+kind: Deployment
 metadata:
   labels:
     run: djangoserver
@@ -20,10 +20,17 @@ spec:
         run: djangoserver
     spec:
       containers:
-      - image: # {insert image here}
+      - image: IMAGE_PLACEHOLDER
         imagePullPolicy: Always
         name: djangoserver
         ports:
-        - containerPort: # {insert port here}
+        - containerPort: 8000
           protocol: TCP
+        env:
+        - name: SONGS_URL
+          value: SONGS_URL_PLACEHOLDER
+        - name: PICTURES_URL
+          value: PICTURES_URL_PLACEHOLDER
+        - name: ALLOWED_HOSTS
+          value: "*"
       restartPolicy: Always
